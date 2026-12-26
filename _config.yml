@@ -15,6 +15,12 @@ plugins:
 
 permalink: /blog/:year/:title/
 
+# Picture shown when a link is shared. A page can set its own "image".
+defaults:
+  - scope: { path: "" }
+    values:
+      image: { path: /assets/img/share.png, width: 1200, height: 630, alt: "Neel Varma. ML systems, evaluation and interpretability." }
+
 exclude:
   - README.md
   - Gemfile
