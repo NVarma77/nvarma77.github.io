@@ -38,6 +38,7 @@ section+section{margin-top:5rem}section>h2,main>h2{margin-bottom:1.5rem}main>h2{
 figure{margin:0}figcaption{color:var(--soft);font-size:.9375rem;line-height:1.45}
 .visual svg{width:100%;height:auto;display:block;margin-bottom:.9rem}
 .visual text{font:13px Plex,sans-serif;fill:var(--soft)}
+.shot img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);margin-bottom:.9rem}
 .t-reg{fill:var(--mark)}.t-cls{fill:var(--second)}.t-patch{fill:var(--accent);opacity:.75}
 .bars{display:grid;gap:.6rem}.bars figcaption{margin-bottom:.5rem}
 .bar{display:grid;grid-template-columns:5.2rem 1fr;align-items:center;font-size:.9375rem}
