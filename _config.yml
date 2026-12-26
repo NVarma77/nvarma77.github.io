@@ -7,6 +7,11 @@ description: >-
 url: "https://nvarma77.github.io"
 baseurl: ""
 
+# Public contact address. Leave empty to hide the email links.
+email: ""
+# GoatCounter site code, the CODE in CODE.goatcounter.com. Leave empty to turn visitor stats off.
+goatcounter: ""
+
 # Layouts, styles and scripts in this repo override the theme completely.
 theme: minima
 plugins:

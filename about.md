@@ -9,4 +9,4 @@ That has taken me through two internships at S&P Global, a paper on the insides 
 
 Away from the keyboard it's chess, boxing, lifting and calisthenics, LEGO, cooking, Marvel and DC films, and the Knicks and Yankees.
 
-The fastest way to reach me is [LinkedIn](https://www.linkedin.com/in/neelvarma/).
+{% if site.email != "" %}You can reach me by [email](mailto:{{ site.email }}) or on [LinkedIn](https://www.linkedin.com/in/neelvarma/).{% else %}The fastest way to reach me is [LinkedIn](https://www.linkedin.com/in/neelvarma/).{% endif %}
