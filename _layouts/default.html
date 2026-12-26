@@ -7,13 +7,13 @@
   {% seo %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/fonts/bricolage.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% feed_meta %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top wrap">
-    <a class="name" href="{{ '/' | relative_url }}">Neel Varma</a>
+    {% unless page.url == '/' %}<a class="name" href="{{ '/' | relative_url }}">Neel Varma</a>{% endunless %}
     <nav aria-label="Main">
       {% for n in site.data.nav %}<a href="{{ n.url | relative_url }}"{% if page.url == n.url or n.url == '/blog/' and page.collection == 'posts' %} aria-current="page"{% endif %}>{{ n.title }}</a>{% endfor %}
       <button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
@@ -24,6 +24,6 @@
     <span>Neel Varma</span>
     <span><a href="https://github.com/NVarma77">GitHub</a><a href="https://www.linkedin.com/in/neelvarma/">LinkedIn</a><a href="https://huggingface.co/neelvarma">Hugging Face</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
   </footer>
-  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
