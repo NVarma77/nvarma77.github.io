@@ -15,6 +15,6 @@
   where:
   short: Rebuilt a tagging system around embedding retrieval, and shipped an entity-extraction workflow to production.
   points:
-    - Reframed tagging from BERT classification to embedding retrieval, fine-tuning a bi-encoder with contrastive loss and hard negatives.
+    - Reframed tagging from BERT classification to embedding retrieval, fine-tuning a bi-encoder with contrastive loss and hard negatives. Accuracy improved substantially.
     - Built an LLM workflow for entity extraction and ontology mapping that was adopted into production.
     - Won the Intern Innovation Challenge with a semantic search system presented to senior leaders.

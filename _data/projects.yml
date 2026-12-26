@@ -5,11 +5,12 @@
   role: Lead author, team of four
   summary: >-
     Vision transformers do some of their work in tokens that don't describe any part of the image.
-    We trained sparse autoencoders on DINOv2's register and high-norm patch tokens to study what each kind encodes.
+    We used sparse autoencoders to study what DINOv2's register and high-norm patch tokens encode.
   note: The model card records which token positions each released checkpoint was trained on.
   links:
     - { label: Paper, url: "https://arxiv.org/abs/2610.03698" }
     - { label: Weights, url: "https://huggingface.co/neelvarma/dinov2-saes" }
+    - { label: Code, url: "https://github.com/NVarma77/Decoding-Register-Patch-Tokens" }
 - title: LoRA rank × numerical precision
   visual: precision
   status: Complete
