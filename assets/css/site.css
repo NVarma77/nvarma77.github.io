@@ -7,7 +7,7 @@
   --bg:light-dark(#fbfbfd,#131118);--panel:light-dark(#f1f0f6,#1d1a26);--line:light-dark(#dddbe6,#332f40);
   --ink:light-dark(#1b1726,#eceaf3);--soft:light-dark(#5d576d,#a8a2ba);
   --accent:light-dark(#5b3fa8,#9a7ff0);--link:light-dark(#5b3fa8,#b7a3f7);--second:light-dark(#008f6b,#1fa396);
-  --quiet:light-dark(#b9b4c8,#544e66);--mark:light-dark(#f2e34c,#e6d83f);
+  --quiet:light-dark(#b9b4c8,#544e66);--mark:light-dark(#f2e34c,#e6d83f);--glow:light-dark(#8a4dff,#efe8ff);
   --head:Bricolage,system-ui,sans-serif;--mono:PlexMono,ui-monospace,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -39,7 +39,7 @@ figure{margin:0}figcaption{color:var(--soft);font-size:.9375rem;line-height:1.45
 .visual svg{width:100%;height:auto;display:block;margin-bottom:.9rem}
 .visual text{font:13px Plex,sans-serif;fill:var(--soft)}
 .shot img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);margin-bottom:.9rem}
-.t-reg rect{fill:var(--mark)}.t-cls rect{fill:var(--second)}.t-patch rect{fill:var(--accent);opacity:.75}
+.t-reg rect{fill:var(--mark)}.t-cls rect{fill:var(--second)}.t-patch rect{fill:var(--accent);opacity:.75}.t-patch{color:var(--glow);fill:var(--accent)}
 .tokens svg{overflow:visible}.tokens figcaption{min-height:2.9em}.tok{cursor:pointer;outline:none;transition:opacity .25s}.tok .hit{fill:transparent}
 .tok rect{transform-box:fill-box;transform-origin:center}.tok:focus-visible .hit{stroke:var(--accent);stroke-width:1.5}
 .tokens[data-on] .tok{opacity:.28}.tokens[data-on=cls] .t-cls,.tokens[data-on=reg] .t-reg,.tokens[data-on=patch] .t-patch,.tokens[data-on=cls] .t-patch{opacity:1}

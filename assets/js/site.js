@@ -50,11 +50,22 @@
       el.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + size + ')', opacity: 1, offset: 0.35 }, { transform: 'scale(1)' }],
         { duration: ms, delay: delay, easing: 'ease-out' });
     }
+    // Lights a square from within. Its size never changes, so the gaps between squares stay clear.
+    // Colors are resolved to plain rgb first: browsers can't blend from theme-dependent ones.
+    function rgb(s) { return s.match(/[\d.]+/g).slice(0, 3).map(Number); }
+    function glow(el, strength, delay, from, to) {
+      if (still.matches) return;
+      var lit = from.map(function (v, k) { return Math.round(v + (to[k] - v) * strength); });
+      var rest = { fill: 'rgb(' + from + ')', opacity: 0.75 };
+      el.animate([rest, { fill: 'rgb(' + lit + ')', opacity: 1, offset: 0.3 }, rest],
+        { duration: 600, delay: delay, easing: 'ease-out' });
+    }
     function ripple(i, reach) {
-      var r = i >> 4, c = i & 15;
+      var r = i >> 4, c = i & 15, group = patches[0].parentNode;
+      var to = rgb(getComputedStyle(group).color), from = rgb(getComputedStyle(group).fill);
       patches.forEach(function (p, j) {
         var d = Math.hypot((j >> 4) - r, (j & 15) - c);
-        if (d <= reach) pop(p, 1 + 0.55 * (1 - d / (reach + 1)), d * 38, 420);
+        if (d <= reach) glow(p, 1 - d / (reach + 1), d * 45, from, to);
       });
     }
     function show(k) {
