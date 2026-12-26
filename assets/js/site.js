@@ -74,14 +74,14 @@
       if (!g) return;
       show(g.dataset.tok);
       var i = patches.indexOf(e.target);
-      if (i >= 0) ripple(i, 4);
+      if (i >= 0) ripple(i, 2);
     });
     fig.querySelector('svg').addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(null); });
     fig.addEventListener('focusin', function (e) {
       var g = e.target.closest('.tok');
       if (!g || !g.matches(':focus-visible')) return;
       show(g.dataset.tok);
-      if (g.dataset.tok === 'patch') ripple(119, 11);
+      if (g.dataset.tok === 'patch') ripple(119, 4);
     });
     fig.addEventListener('focusout', function () { show(null); });
     document.addEventListener('pointerdown', function (e) { if (!fig.contains(e.target)) show(null); });
