@@ -1,0 +1,14 @@
+<figure class="chart" id="microbatch">
+  <figcaption><strong>FP8 only wins once the micro-batch is large</strong>Throughput at rank 16, tokens per second</figcaption>
+  <fieldset><legend>Micro-batch size</legend>
+    <label><input type="radio" name="mb" value="0" checked>8</label><label><input type="radio" name="mb" value="1">16</label><label><input type="radio" name="mb" value="2">32</label>
+  </fieldset>
+  <div class="bars">
+    {% include bar.html label="BF16 (TE)" w="59.4" text="23,944" %}
+    {% include bar.html label="FP8 (TE)" w="45.3" text="18,246" hl=true %}
+  </div>
+  <p class="readout" aria-live="polite">FP8 runs at <strong>0.76×</strong> the speed of BF16.</p>
+  <details><summary>Show as a table</summary>
+  <table><thead><tr><th>Micro-batch</th><th>BF16 (TE)</th><th>FP8 (TE)</th><th>Ratio, rank 16</th><th>Ratio, all ranks</th></tr></thead>
+  <tbody><tr><td>8</td><td>23,944</td><td>18,246</td><td>0.76×</td><td>0.76–0.84×</td></tr><tr><td>16</td><td>35,066</td><td>35,610</td><td>1.02×</td><td>0.94–1.02×</td></tr><tr><td>32</td><td>35,966</td><td>40,311</td><td>1.12×</td><td>1.11–1.14×</td></tr></tbody></table></details>
+</figure>

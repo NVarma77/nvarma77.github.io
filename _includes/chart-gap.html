@@ -1,0 +1,8 @@
+<figure class="chart">
+  <figcaption><strong>Most of the FP8 gap exists before training</strong>Extra validation loss against the BF16 control, nats, mean of 4 seeds</figcaption>
+  <p class="key"><span><i class="k1"></i>Already there at update 0</span><span><i class="k2"></i>Added by update 800</span></p>
+  {% assign rows = "8,0.0092,75.8,21.1|16,0.0091,75.8,20.0|32,0.0087,75.8,15.8" | split: "|" %}
+  <div class="bars">{% for r in rows %}{% assign c = r | split: "," %}<div class="bar stack" title="Rank {{ c[0] }}: 0.0072 at update 0, {{ c[1] }} at update 800"><span class="bl">Rank {{ c[0] }}</span><span class="track"><i style="--w:{{ c[2] }}%"></i><i class="add" style="--w:{{ c[3] }}%"></i><b>+{{ c[1] }}</b></span></div>{% endfor %}</div>
+  <details><summary>Show as a table</summary>
+  <table><thead><tr><th>Rank</th><th>Gap at update 0</th><th>Gap at update 800</th></tr></thead><tbody>{% for r in rows %}{% assign c = r | split: "," %}<tr><td>{{ c[0] }}</td><td>+0.0072</td><td>+{{ c[1] }}</td></tr>{% endfor %}</tbody></table></details>
+</figure>

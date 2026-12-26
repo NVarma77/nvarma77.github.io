@@ -1,17 +1,25 @@
 ---
-layout: home
+layout: default
 ---
+<section class="hero">
+  <h1>I work out why AI systems behave the way they do.</h1>
+  <p class="lede">I'm Neel, a computer science senior at Rutgers graduating in May 2027. I build LLM systems, measure them carefully, and look inside models to see what they're doing.</p>
+  <p class="links"><a href="https://github.com/NVarma77">GitHub</a><a href="https://www.linkedin.com/in/neelvarma/">LinkedIn</a><a href="https://huggingface.co/neelvarma">Hugging Face</a></p>
+</section>
 
-Hi, I'm **Neel Varma**, a Computer Science senior (Math minor) at Rutgers, graduating in May 2027.
+<section>
+  <h2>Projects</h2>
+  {% for p in site.data.projects %}{% include project.html p=p %}{% endfor %}
+  <p class="links"><a href="/projects/">All projects</a></p>
+</section>
 
-I like problems where the interesting part is figuring out *why* a system behaves the way it does: why an LLM pipeline skews, why a lower-precision run loses quality, what a vision transformer's extra tokens are actually doing. Most of my work sits at the intersection of LLM systems, evaluation, efficient fine-tuning, and interpretability.
+<section>
+  <h2>Experience</h2>
+  <ul class="jobs">{% for j in site.data.experience %}<li><div><strong>{{ j.title }}</strong><span class="meta">{{ j.company }}, {{ j.when }}</span></div><p>{{ j.short }}</p></li>{% endfor %}</ul>
+  <p class="links"><a href="/experience/">More about this work</a></p>
+</section>
 
-**Elsewhere:** [GitHub](https://github.com/NVarma77) · [LinkedIn](https://www.linkedin.com/in/neelvarma/) · [Hugging Face](https://huggingface.co/neelvarma)
-
-### Selected work
-
-- **Vision Transformer interpretability with sparse autoencoders** (lead researcher). Sparse autoencoders on DINOv2 register and high-norm patch tokens. [Paper](https://arxiv.org/abs/2610.03698) · [Weights](https://huggingface.co/neelvarma/dinov2-saes)
-- **LoRA rank × numerical precision on GH200.** A 60-run study of how FP32, BF16, FP16, and FP8 interact with LoRA rank when fine-tuning Qwen2.5-1.5B. Write-up below.
-- **LogIt.** A deployed Letterboxd-style app for rating anything, with trigram topic suggestions measured as the baseline for an embedding-based version. [Code](https://github.com/NVarma77/LogIt)
-- **S&P Global (AI / ML intern, 2025–2026).** Tagging pipelines, embedding retrieval and evaluation.
-
+<section>
+  <h2>Writing</h2>
+  {% include postlist.html %}
+</section>

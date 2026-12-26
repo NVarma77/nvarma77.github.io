@@ -1,0 +1,9 @@
+<figure>
+  <svg viewBox="0 0 320 214" role="img" aria-label="DINOv2 input for a 224 pixel image: one class token, four register tokens and a 16 by 16 grid of 256 patch tokens">
+    <g class="t-reg">{% for i in (0..3) %}<rect x="4" y="{{ i | times: 26 | plus: 58 }}" width="20" height="20" rx="3"/>{% endfor %}</g>
+    <rect class="t-cls" x="4" y="6" width="20" height="20" rx="3"/>
+    <text x="32" y="20">class</text><text x="32" y="111">registers</text>
+    <g class="t-patch">{% for r in (0..15) %}{% for c in (0..15) %}<rect x="{{ c | times: 13 | plus: 110 }}" y="{{ r | times: 13 | plus: 4 }}" width="11" height="11" rx="1.5"/>{% endfor %}{% endfor %}</g>
+  </svg>
+  <figcaption>What the model sees: 256 image patches, plus 5 tokens that aren't part of the image.</figcaption>
+</figure>

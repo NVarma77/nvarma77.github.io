@@ -1,0 +1,4 @@
+- { title: AI Playlist Generator, tech: Python, url: "https://github.com/NVarma77/AI-Playlist-Generator", summary: "Turns a vibe and a few seed songs into a Spotify playlist, using an LLM and audio features." }
+- { title: Language classification, tech: scikit-learn, url: "https://github.com/NVarma77/language_classification", summary: "Character n-gram language identification, comparing Naive Bayes with a linear SVM." }
+- { title: Pocket Shell, tech: C, url: "https://github.com/NVarma77/Pocket-Shell", summary: "A Unix shell with pipelines, redirection, wildcards and batch mode." }
+- { title: Dynamic memory allocator, tech: C, url: "https://github.com/NVarma77/Dynamic-Memory-Allocator", summary: "A malloc replacement with alignment and leak detection." }

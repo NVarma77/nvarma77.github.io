@@ -1,0 +1,20 @@
+- company: S&P Global
+  title: AI Engineer Intern
+  when: Jun – Aug 2026
+  where: Princeton, NJ
+  short: Built an LLM pipeline that tags commodity news, and the evaluations for a design-document agent.
+  points:
+    - Built a retrieval and LLM-scoring pipeline that tags commodity-market news, combining document-level and paragraph-level retrieval.
+    - Reduced regional bias in the results without losing recall, by changing how candidates are grouped before scoring.
+    - Wrote an evaluation harness to compare retrieval strategies on synthetic and real articles.
+    - Built evaluators and tracing for an AI agent that drafts design documents, and used them to make its runs more consistent.
+    - Automated an internal review and approval workflow.
+- company: S&P Global
+  title: Machine Learning Intern
+  when: Jun – Oct 2025
+  where:
+  short: Rebuilt a tagging system around embedding retrieval, and shipped an entity-extraction workflow to production.
+  points:
+    - Reframed tagging from BERT classification to embedding retrieval, fine-tuning a bi-encoder with contrastive loss and hard negatives.
+    - Built an LLM workflow for entity extraction and ontology mapping that was adopted into production.
+    - Won the Intern Innovation Challenge with a semantic search system presented to senior leaders.

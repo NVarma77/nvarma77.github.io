@@ -1,0 +1,35 @@
+- title: Register and high-norm tokens in vision transformers
+  visual: tokens
+  status: Preprint
+  when: Oct 2026
+  role: Lead author, team of four
+  summary: >-
+    Vision transformers do some of their work in tokens that don't describe any part of the image.
+    We trained sparse autoencoders on DINOv2's register and high-norm patch tokens to study what each kind encodes.
+  note: The model card records which token positions each released checkpoint was trained on.
+  links:
+    - { label: Paper, url: "https://arxiv.org/abs/2610.03698" }
+    - { label: Weights, url: "https://huggingface.co/neelvarma/dinov2-saes" }
+- title: LoRA rank × numerical precision
+  visual: precision
+  status: Complete
+  when: Dec 2026
+  role: Precision workstream, team of three
+  summary: >-
+    Does lower precision hurt some LoRA ranks more than others? Across a 60-run grid on GH200 GPUs, no.
+    BF16 matched FP32 at about 5× the speed, and FP8 cost a small, constant amount of loss.
+  links:
+    - { label: Write-up, url: /blog/2026/fp8-lora-gh200/ }
+    - { label: Code, url: "https://github.com/NVarma77/LoRA-Through-Precisions" }
+- title: LogIt
+  visual: logit
+  status: Live, in progress
+  when: started Oct 2026
+  role: Solo
+  summary: >-
+    A Letterboxd-style app for rating anything. It suggests existing topics before you create a new one, so lists don't
+    scatter across near-duplicates. Trigram matching handles typos but misses synonyms like "cafes" for "Coffee Shops",
+    so embeddings are next, with an 80-case evaluation already in place to judge them.
+  links:
+    - { label: Open the app, url: "https://logit-jmv1.onrender.com/" }
+    - { label: Code, url: "https://github.com/NVarma77/LogIt" }

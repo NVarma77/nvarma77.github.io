@@ -1,4 +1,5 @@
 title: Neel Varma
+tagline: LLM systems, evaluation, interpretability
 author: Neel Varma
 description: >-
   CS + Math at Rutgers. I work on LLM systems, evaluation, efficient fine-tuning,
@@ -6,21 +7,12 @@ description: >-
 url: "https://nvarma77.github.io"
 baseurl: ""
 
+# Layouts, styles and scripts in this repo override the theme completely.
 theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
 
-minima:
-  skin: classic
-  social_links:
-    - { platform: github, user_url: "https://github.com/NVarma77" }
-    - { platform: linkedin, user_url: "https://www.linkedin.com/in/neelvarma/" }
-
-header_pages:
-  - about.md
-
-show_excerpts: true
 permalink: /blog/:year/:title/
 
 exclude:

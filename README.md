@@ -1,6 +1,11 @@
 # nvarma77.github.io
 
-Personal site and blog, built with Jekyll and the `minima` theme on GitHub Pages.
+Personal site and blog, built with Jekyll on GitHub Pages. Layouts and styles are custom.
+
+- Projects: `_data/projects.yml` and `_data/earlier.yml`
+- Experience: `_data/experience.yml`
+- Styles: `assets/css/site.css`
+- Fonts: Bricolage Grotesque and IBM Plex, self-hosted, SIL Open Font License
 
 ## Publish it (about 5 minutes)
 
