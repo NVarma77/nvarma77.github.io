@@ -1,92 +1,95 @@
 ---
 layout: post
-title: "I tried 32 ways to beat the market. Two are still alive, on paper"
+title: "How to test a market hypothesis: one protocol, 32 ideas"
 date: 2026-12-25
-description: "32 trading ideas across Kalshi, crypto and stocks, and no proven way to make money. What I learned was how convincing a wrong result can look."
+updated: 2026-12-26
+description: "A testing protocol for market hypotheses, refined across 32 ideas in prediction markets, crypto and stocks: pre-written rules, held-out dates, real costs, and checks on the test itself."
 ---
 
-Between December 17 and 25, I went looking for a trading edge. I covered 15-minute Bitcoin contracts, gas prices, rain, NBA stat lines, Twitter stock pickers, company insiders and members of Congress.
+Markets are a good place to practice evaluation. The data is noisy, there's a strong baseline in the price itself, and there are many ways to produce a convincing result that isn't real.
 
-**I didn't find a proven way to make money.** Of 32 ideas, two weather bets are still alive on paper, and three couldn't be tested at all. The rest lost money, failed the bar I'd set, or did no better than an index fund. I never placed a real trade.
+This post describes the protocol I used to test 32 hypotheses across prediction markets, crypto and stocks, and what each step is there to catch. Everything was done with historical data or on paper.
 
-What I got instead was a good education in how a wrong result looks when it's dressed up as a right one.
+*I worked on this with an AI assistant, which did much of the coding, data collection and research.*
 
-*I worked on this with an AI assistant, which did much of the coding, data collection and research. It made mistakes too, and one of them is below.*
+## The baseline: the market price
 
-## How prediction markets work, briefly
+Most of the hypotheses used [Kalshi](https://kalshi.com), where a contract pays $1 if something happens and $0 if it doesn't. A contract at 40¢ is roughly the market saying "40% chance."
 
-Most of the ideas used [Kalshi](https://kalshi.com), where a contract pays $1 if something happens and $0 if it doesn't. A contract at 40¢ is roughly the market saying "40% chance."
+That makes the price a forecast, and it's the right thing to compare against. A model that's right 75% of the time sounds good until you see that the market is too. So models were scored against the price using log loss, not against a coin flip.
 
-So being right isn't enough. If you're right 90% of the time but pay 91¢, you lose money. You have to be more accurate than the price.
+It's a demanding baseline. On 15-minute Bitcoin contracts I compared it with spot-price models, Amazon's Chronos-2 forecasting model and a neural network that reads price charts. The market price was the most accurate forecast of the group.
 
-## The rules
+## The protocol
 
-Most of these came from being fooled once and not wanting it to happen again:
+The steps were refined along the way. By the end, most tests followed this order:
 
-1. **Write the test down first.** Entry, exit, costs and pass mark, all before seeing any profit numbers.
-2. **Split the dates.** Find the idea in one period, then score it once on another.
-3. **Charge real costs.** Fees, spreads and slippage.
-4. **Count related bets once.** Forty cities under one storm are one event, not forty.
-5. **Keep the verdict.** No rescuing a failed idea by picking its best slice.
+1. **State the mechanism.** Who is mispricing this, and why hasn't it been corrected?
+2. **Check the data without looking at profit.** Coverage, time stamps, missing values and contract rules.
+3. **Write the rules first.** Entry, exit, costs and pass mark go in a plan file before any scoring.
+4. **Split the dates.** Choose on one period, then score once on another.
+5. **Charge real costs.** Fees, spreads and slippage.
+6. **Group related bets.** Forty cities under one storm are one event, not forty.
+7. **Test the test.** Run it on made-up markets and planted biases, plus a "cheating" version that should win easily.
+8. **Score once and keep the verdict.** No switching to the best-looking slice afterwards.
 
-## Finding a pattern is easy. Repeating it is hard
+The rest of this post covers the steps that mattered most.
 
-While closing out one failed idea, I noticed that buying near-certain gas and diesel contracts late in the evening had won 98% of the time and made 5.2¢ a contract. It looked great.
+## Hold out data, and score it once
 
-I froze the rule and ran it on 180 evenings I hadn't looked at. Over 768 buys, it lost 1.0¢ a contract.
-
-That kept happening:
+This step changed the most conclusions. The chart shows six hypotheses, each with its original result next to its result on dates that weren't used to find it.
 
 {% include chart-edges.html %}
 
-Stocks were no different. I tested 54 ways to combine signals from company insiders, fund managers, Congress and two well-known investors. The best one beat the average stock by 1.4% a year in the period I picked it from. Only about 5% of random shuffles did as well. Then it trailed by 0.4% a year on the dates I'd held back.
+For example, buying near-certain gas and diesel contracts late in the evening averaged +5.2¢ on the 52 evenings where the pattern appeared. With the rule frozen, 180 other evenings gave −1.0¢ over 768 buys.
 
-If you try enough ideas, one of them will look brilliant by luck.
+Held-out data matters even more when you search over many options. I compared 54 ways of combining stock signals from company insiders, fund managers, Congress and two well-known investors. The best led the average stock by 1.4% a year in the selection period, and only about 5% of random shuffles did as well. On the held-out years it trailed by 0.4%. With 54 candidates, one of them will look good by chance.
 
-## Four ways I got fooled
+## Use prices someone could actually trade at
 
-### A high win rate
+A scan of hourly average prices suggested buyers were overpaying for two families of crypto contracts. An hourly average isn't a price anyone can trade at, though, so the next step was to replay individual trades. The gap didn't carry over: the two came out at −4.2¢ and −3.8¢ a contract.
 
-Betting against long-shot S&P 500 outcomes won on 20 of 25 days. It still lost 10.8¢ a contract, because two bad days wiped out everything the others had made. Winning often and making money are different things.
+After that, scans were used only to generate hypotheses, never to confirm them.
 
-### A price nobody could trade at
+A cheap version of the same check is to assume every fill is 1¢ worse. In one cross-exchange comparison, that moved the result from +1.57% to −0.38%, which shows how much depended on perfect fills.
 
-A big scan showed people steadily overpaying for certain Bitcoin contracts. The assistant called the gaps "much too steady to be luck."
+## Look past the summary number
 
-They came from hourly average prices, which nobody can actually buy at. When we replayed real trades, the two ideas lost 4.2¢ and 3.8¢ a contract.
+Three statistics that needed a second look:
 
-### Being right too late
+- **Win rate.** One S&P 500 rule won on 20 of 25 days and still averaged −10.8¢ a contract, because the losing days were much larger. Win rate says nothing about size.
+- **Accuracy.** In one market the answer was public before trading closed, and the rule was right 253 times out of 253. The contracts already cost 99 to 100¢, so the price had the information too.
+- **The mean.** Over a year, Aswath Damodaran's publicly announced stock purchases returned 42% on average, against 15% for the S&P 500. Three of the 23 made the difference, and the typical pick was close to the index. The median tells you something the mean hides.
 
-One contract's answer became public hours before trading stopped. Our side was right **253 times out of 253**. It also already cost 99 to 100¢, so there was nothing left to earn.
+## Watch for leaks
 
-### A flattering average
+Some bugs create results that look like skill. A few that the checks were built to catch:
 
-Over a year, Aswath Damodaran's publicly announced stock purchases returned 42% on average, against 15% for the S&P 500. But three purchases, one of Tesla and two of Facebook/Meta, made the difference. The typical pick slightly trailed the index.
+| Problem | Safeguard |
+|---|---|
+| Some contracts stop trading the moment they resolve, so counting back from the close reveals the answer | Count back from the scheduled close |
+| Offers tend to fill just before they lose | Count a fill only when a trade goes past the offer price |
+| Failed companies disappear from price data | Use historical index lists, and count what's missing |
+| Stock splits look like buying | Adjust share counts |
 
-## The market already knew
+Time stamps deserve special care. In one comparison, two exchanges' price changes barely matched, with a score of 0.024. After shifting one feed by a minute, they matched at 0.989. What looked like one exchange leading the other was mostly a labelling difference.
 
-The clearest lesson came from Bitcoin. We tried spot-price models, Amazon's Chronos-2 forecasting model and a neural network that read price charts. **None of them forecast better than Kalshi's own price.**
+## Reading the results
 
-We even found a public feed that matched Kalshi's official settlement price to the cent, on all 5,312 quarter-hours checked. It still didn't help. The feed was a trailing average, so by the time it moved, the market had already moved.
+Each hypothesis ended with one of a few verdicts: closed, unproven, or not testable with the data available. Most were closed, which is what a strict protocol should do with a wide set of ideas.
 
-When a model disagreed with the price, the price was usually right.
+Two weather hypotheses are marked unproven: one on rain, one on overnight low temperatures. Both were positive on paper, over 298 and 18 observations, but neither met the statistical threshold set in advance. The right next step for those is more data, not more adjusting.
 
-## What survived
+## What carries over
 
-Two weather ideas are still standing: one on rain, one on overnight low temperatures. The rain one made 3.7¢ a contract over 298 paper buys. The temperature one made 12.1¢, but on only 18.
+None of this is specific to markets. The same habits apply to evaluating a model:
 
-Neither is proven. Both fell short of the statistical bar I'd set, and luck could explain either one.
+- Pick the strongest baseline you can find, and compare against that.
+- Write down what would change your mind before you look.
+- Keep a test set you only use once.
+- Check that the metric measures something you could actually use.
+- Be most careful with your best result.
 
-They do have something in common. They don't depend on being faster or better at predicting the weather. They depend on people misreading what the contract actually pays out on. If there's an edge here for someone like me, I think it's in reading the rules carefully.
+I used the same approach when [testing low-precision training](/blog/2026/fp8-lora-gh200/), where checking the model before any training explained most of the effect.
 
-## What I'd tell someone starting out
-
-- **Compare yourself to the price, not to a coin flip.** Being right 75% of the time means nothing if the market is too.
-- **Hold back data, and look at it once.** After you've looked, it can't give you a fair test again.
-- **Assume 1¢ worse on every trade.** That alone turned one of my best-looking results from +1.57% to −0.38%.
-- **Be suspicious of your best result.** It's the one most likely to be luck.
-- **Have an index fund as the baseline.** It beat almost everything I tried in stocks.
-
-This is the same lesson I ran into [testing low-precision training](/blog/2026/fp8-lora-gh200/): the first explanation that fits is rarely the one that survives a proper test.
-
-*This is a write-up of an experiment, not financial advice. All results are backtests or paper trades.*
+*This is a summary of methods, not financial advice. All results are from historical data or paper trades.*
