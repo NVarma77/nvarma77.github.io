@@ -15,10 +15,10 @@
   visual: precision
   status: Complete
   when: Dec 2026
-  role: Precision workstream, team of three
+  role: Precision and FP8, team of three
   summary: >-
-    Does lower precision hurt some LoRA ranks more than others? Across a 60-run grid on GH200 GPUs, no.
-    BF16 matched FP32 at about 5× the speed, and FP8 cost a small, constant amount of loss.
+    Does lower precision hurt some LoRA ranks more than others? Across 60 paired runs on GH200 GPUs, no.
+    16-bit training matched FP32 at about 5× the speed. At the same batch size FP8 was slower than 16-bit, and it cost a constant 0.009 nats, mostly from evaluating in FP8.
   links:
     - { label: Write-up, url: /blog/2026/fp8-lora-gh200/ }
     - { label: Code, url: "https://github.com/NVarma77/LoRA-Through-Precisions" }
