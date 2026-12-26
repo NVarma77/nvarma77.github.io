@@ -73,3 +73,8 @@ code{font-family:var(--mono);font-size:.9em}
 @media(max-width:56rem){.post{display:block}.toc:not([hidden]){display:none}}
 @media(max-width:44rem){.hero{gap:1.25rem}.hero,.project,.jobs li{grid-template-columns:minmax(0,1fr)}.top nav{gap:1.05rem;width:100%}#theme{margin-left:auto}.visual{min-height:0}main{padding-top:1.5rem}section+section{margin-top:3.75rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.edges table{margin-block:1rem 0}.edges tbody th{font-weight:400}.edges td,.edges th{vertical-align:middle;padding-right:.75rem;white-space:nowrap}.edges td:last-child,.edges th:last-child{padding-right:0}
+.edges .plot{width:46%}.plot span{display:block;position:relative;height:1.25rem;background:linear-gradient(var(--soft),var(--soft)) 50% 0/1px 100% no-repeat}
+.plot u{position:absolute;top:calc(50% - 1px);height:2px;background:var(--quiet)}.plot i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--panel)}
+.edges .small{margin:1rem 0 0}
+@media(max-width:44rem){.edges tbody th{white-space:normal;line-height:1.3}.edges .plot{width:34%}.edges td,.edges th{padding-right:.5rem}}

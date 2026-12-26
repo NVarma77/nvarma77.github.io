@@ -1,0 +1,12 @@
+{% assign rows = "Evening gas-price trick|10.1|-7.0,Near-certain gas and diesel|5.2|-1.0,Soccer corners|5.0|-1.6,NBA double-doubles|2.9|-0.3,S&amp;P 500 long shots|2.6|-10.8,Big-move reversal (ETH)|2.4|-0.9" | split: "," %}
+<figure class="chart edges">
+  <figcaption><strong>Every one of these made money until it met new data</strong>Profit or loss per $1 contract, in cents</figcaption>
+  <p class="key"><span><i class="k2"></i>Where it was found or claimed</span><span><i class="k1"></i>On new data</span></p>
+  <table>
+    <thead><tr><th>Idea</th><th aria-hidden="true"></th><th>Found</th><th>New</th></tr></thead>
+    <tbody>{% for r in rows %}{% assign c = r | split: "|" %}{% assign a = c[1] | plus: 12.0 | times: 100.0 | divided_by: 24.0 | round: 1 %}{% assign b = c[2] | plus: 12.0 | times: 100.0 | divided_by: 24.0 | round: 1 %}{% assign w = a | minus: b | round: 1 %}
+      <tr title="{{ c[0] }}: +{{ c[1] }}¢ where found, {{ c[2] | replace: '-', '−' }}¢ on new data"><th scope="row">{{ c[0] }}</th><td class="plot" aria-hidden="true"><span><u style="left:{{ b }}%;width:{{ w }}%"></u><i class="k2" style="left:{{ a }}%"></i><i class="k1" style="left:{{ b }}%"></i></span></td><td>+{{ c[1] }}¢</td><td>{{ c[2] | replace: '-', '−' }}¢</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <p class="small">The vertical line is break-even. The gas-price, soccer, NBA and S&amp;P claims came from other people's backtests.</p>
+</figure>
