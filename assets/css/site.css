@@ -39,7 +39,10 @@ figure{margin:0}figcaption{color:var(--soft);font-size:.9375rem;line-height:1.45
 .visual svg{width:100%;height:auto;display:block;margin-bottom:.9rem}
 .visual text{font:13px Plex,sans-serif;fill:var(--soft)}
 .shot img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);margin-bottom:.9rem}
-.t-reg{fill:var(--mark)}.t-cls{fill:var(--second)}.t-patch{fill:var(--accent);opacity:.75}
+.t-reg rect{fill:var(--mark)}.t-cls rect{fill:var(--second)}.t-patch rect{fill:var(--accent);opacity:.75}
+.tokens svg{overflow:visible}.tokens figcaption{min-height:2.9em}.tok{cursor:pointer;outline:none;transition:opacity .25s}.tok .hit{fill:transparent}
+.tok rect{transform-box:fill-box;transform-origin:center}.tok:focus-visible .hit{stroke:var(--accent);stroke-width:1.5}
+.tokens[data-on] .tok{opacity:.28}.tokens[data-on=cls] .t-cls,.tokens[data-on=reg] .t-reg,.tokens[data-on=patch] .t-patch,.tokens[data-on=cls] .t-patch{opacity:1}
 .bars{display:grid;gap:.6rem}.bars figcaption{margin-bottom:.5rem}
 .bar{display:grid;grid-template-columns:5.2rem 1fr;align-items:center;font-size:.9375rem}
 .track{display:flex;align-items:center;gap:2px;padding-right:4.2rem}
@@ -71,7 +74,7 @@ code{font-family:var(--mono);font-size:.9em}
 .key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.9375rem;margin-bottom:0}.key i{display:inline-block;width:.75rem;height:.75rem;border-radius:2px;margin-right:.45rem}.k1{background:var(--accent)}.k2{background:var(--second)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.75rem;border-top:1px solid var(--line);font-size:.9375rem;color:var(--soft)}.foot a{color:inherit;margin-right:1.25rem}.foot a:last-child{margin-right:0}
 @media(max-width:56rem){.post{display:block}.toc:not([hidden]){display:none}}
-@media(max-width:44rem){.hero{gap:1.25rem}.hero,.project,.jobs li{grid-template-columns:minmax(0,1fr)}.top nav{gap:1.05rem;width:100%}#theme{margin-left:auto}.visual{min-height:0}main{padding-top:1.5rem}section+section{margin-top:3.75rem}}
+@media(max-width:44rem){.tokens figcaption{min-height:4.4em}.hero{gap:1.25rem}.hero,.project,.jobs li{grid-template-columns:minmax(0,1fr)}.top nav{gap:1.05rem;width:100%}#theme{margin-left:auto}.visual{min-height:0}main{padding-top:1.5rem}section+section{margin-top:3.75rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .edges table{margin-block:1rem 0}.edges tbody th{font-weight:400}.edges td,.edges th{vertical-align:middle;padding-right:.75rem;white-space:nowrap}.edges td:last-child,.edges th:last-child{padding-right:0}
 .edges .plot{width:46%}.plot span{display:block;position:relative;height:1.25rem;background:linear-gradient(var(--soft),var(--soft)) 50% 0/1px 100% no-repeat}

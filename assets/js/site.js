@@ -33,4 +33,57 @@
       chart.querySelector('.readout strong').textContent = (d[1] / d[0]).toFixed(2) + '×';
     });
   }
+
+  // Token diagram: point at a token type to see what it does. Illustrative motion, not model output.
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.tokens').forEach(function (fig) {
+    var cap = fig.querySelector('figcaption'), rest = cap.textContent, on = null;
+    var rects = function (k) { return Array.from(fig.querySelectorAll('[data-tok=' + k + '] rect')); };
+    var cls = rects('cls'), regs = rects('reg'), patches = rects('patch');
+    var text = {
+      cls: 'Class token: a single summary of the whole image, gathered from every patch.',
+      reg: "Register tokens: four blank slots the model can use as scratch space.",
+      patch: 'Patch tokens: 256 of them, one for each 14 × 14 pixel square of the image.'
+    };
+    function pop(el, size, delay, ms) {
+      if (still.matches) return;
+      el.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + size + ')', opacity: 1, offset: 0.35 }, { transform: 'scale(1)' }],
+        { duration: ms, delay: delay, easing: 'ease-out' });
+    }
+    function ripple(i, reach) {
+      var r = i >> 4, c = i & 15;
+      patches.forEach(function (p, j) {
+        var d = Math.hypot((j >> 4) - r, (j & 15) - c);
+        if (d <= reach) pop(p, 1 + 0.55 * (1 - d / (reach + 1)), d * 38, 420);
+      });
+    }
+    function show(k) {
+      if (k === on) return;
+      on = k;
+      if (!k) { fig.removeAttribute('data-on'); cap.textContent = rest; return; }
+      fig.setAttribute('data-on', k);
+      cap.textContent = text[k];
+      if (k === 'reg') regs.forEach(function (el, i) { pop(el, 1.3, i * 90, 480); });
+      if (k === 'cls') {
+        patches.forEach(function (p, i) { pop(p, 0.5, (15 - (i & 15) + (i >> 4)) * 22, 380); });
+        pop(cls[0], 1.45, 620, 520);
+      }
+    }
+    fig.addEventListener('pointerover', function (e) {
+      var g = e.target.closest('.tok');
+      if (!g) return;
+      show(g.dataset.tok);
+      var i = patches.indexOf(e.target);
+      if (i >= 0) ripple(i, 4);
+    });
+    fig.querySelector('svg').addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(null); });
+    fig.addEventListener('focusin', function (e) {
+      var g = e.target.closest('.tok');
+      if (!g || !g.matches(':focus-visible')) return;
+      show(g.dataset.tok);
+      if (g.dataset.tok === 'patch') ripple(119, 11);
+    });
+    fig.addEventListener('focusout', function () { show(null); });
+    document.addEventListener('pointerdown', function (e) { if (!fig.contains(e.target)) show(null); });
+  });
 })();
