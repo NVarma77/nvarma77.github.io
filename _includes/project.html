@@ -5,7 +5,7 @@
     <h3>{{ p.title }}</h3>
     <p class="meta">{{ p.status }}, {{ p.when }}. {{ p.role }}.</p>
     <p>{{ p.summary }}</p>
-    {% if p.note and include.full %}<p class="small">{{ p.note }}</p>{% endif %}
+    {% if p.note %}<p class="small">{{ p.note }}</p>{% endif %}
     <p class="links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
   </div>
 </article>

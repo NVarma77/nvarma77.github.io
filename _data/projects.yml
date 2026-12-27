@@ -1,16 +1,3 @@
-- title: Register and high-norm tokens in vision transformers
-  visual: tokens
-  status: Preprint
-  when: Oct 2026
-  role: Lead author, team of four
-  summary: >-
-    Vision transformers do some of their work in tokens that don't describe any part of the image.
-    We used sparse autoencoders to study what DINOv2's register and high-norm patch tokens encode.
-  note: The model card records which token positions each released checkpoint was trained on.
-  links:
-    - { label: Paper, url: "https://arxiv.org/abs/2610.03698" }
-    - { label: Weights, url: "https://huggingface.co/neelvarma/dinov2-saes" }
-    - { label: Code, url: "https://github.com/NVarma77/Decoding-Register-Patch-Tokens" }
 - title: LoRA rank × numerical precision
   visual: precision
   status: Complete
@@ -22,15 +9,32 @@
   links:
     - { label: Write-up, url: /blog/2026/fp8-lora-gh200/ }
     - { label: Code, url: "https://github.com/NVarma77/LoRA-Through-Precisions" }
+- title: Register and high-norm tokens in vision transformers
+  visual: tokens
+  status: Preprint
+  when: Oct 2026
+  role: Lead author, team of four
+  summary: >-
+    Vision transformers do some of their work in tokens that don't describe any part of the image.
+    We used sparse autoencoders to study what DINOv2's register and high-norm patch tokens encode.
+  note: >-
+    <strong>Known issue:</strong> the released "registers_only" checkpoints were trained on the last four image patches,
+    not the register tokens.
+    <a href="https://github.com/NVarma77/Decoding-Register-Patch-Tokens#provenance-warning">Details in the repo</a>.
+  links:
+    - { label: Paper, url: "https://arxiv.org/abs/2610.03698" }
+    - { label: Weights, url: "https://huggingface.co/neelvarma/dinov2-saes" }
+    - { label: Code, url: "https://github.com/NVarma77/Decoding-Register-Patch-Tokens" }
 - title: LogIt
   visual: logit
   status: Live, in progress
   when: started Oct 2026
-  role: Solo
+  role: Solo, built with Claude
   summary: >-
     A Letterboxd-style app for rating anything. It suggests existing topics before you create a new one, so lists don't
     scatter across near-duplicates. Trigram matching handles typos but misses synonyms like "cafes" for "Coffee Shops",
-    so embeddings are next, with an 80-case evaluation already in place to judge them.
+    so embeddings are next, with a draft 80-case evaluation to judge them.
+  note: Claude writes much of the code and drafted the evaluation cases, which I haven't reviewed yet. The repo's AI log records who did what.
   links:
-    - { label: Open the app, url: "https://logit-jmv1.onrender.com/" }
+    - { label: Open the app (needs an account), url: "https://logit-jmv1.onrender.com/" }
     - { label: Code, url: "https://github.com/NVarma77/LogIt" }
