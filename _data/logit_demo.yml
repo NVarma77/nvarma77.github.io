@@ -1,0 +1,5 @@
+# Sample lists for the fanned cards on the LogIt project card.
+- { category: Places, title: National Parks, top: [[Zion, 5], [Acadia, 5], [Yosemite, 4]] }
+- { category: Food, title: Ramen Styles, top: [[Tonkotsu, 5], [Miso, 4], [Shoyu, 4]] }
+- { category: Movies, title: Superhero Films, top: [[Spider-Verse, 5], [The Dark Knight, 5], [Black Panther, 4]] }
+- { category: Games, title: Board Games, top: [[Catan, 5], [Codenames, 4], [Azul, 4]] }

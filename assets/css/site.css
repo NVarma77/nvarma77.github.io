@@ -38,7 +38,17 @@ section+section{margin-top:5rem}section>h2,main>h2{margin-bottom:1.5rem}main>h2{
 figure{margin:0}figcaption{color:var(--soft);font-size:.9375rem;line-height:1.45}
 .visual svg{width:100%;height:auto;display:block;margin-bottom:.9rem}
 .visual text{font:13px Plex,sans-serif;fill:var(--soft)}
-.shot img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);margin-bottom:.9rem}
+.fan{container-type:inline-size;min-width:0}.fan ul{--step:14%;--turn:4.5deg;--spread:26%;--open:5.5deg;position:relative;height:18.5rem;margin:0;padding:0;list-style:none}
+.fan ul>li{position:absolute;left:50%;top:1.6rem;width:min(11.25rem,62%);margin-left:calc(min(11.25rem,62%)/-2);transform-origin:50% 130%;transform:translateX(calc(var(--i)*var(--step))) rotate(calc(var(--i)*var(--turn)));transition:transform .45s cubic-bezier(.2,1.2,.4,1);outline:none}
+.fan ul>li>div{height:14.6rem;padding:.95rem 1rem;border-radius:14px;border:1px solid #34343c;background:#131315;color:#eeeef0;box-shadow:0 6px 18px rgb(0 0 0/.28);transition:transform .3s cubic-bezier(.2,1.2,.4,1),border-color .2s}
+.fan .chip{display:inline-block;padding:.05rem .55rem;border-radius:99px;background:#2a2a30;color:#c9c9d1;font-size:.75rem}
+.fan strong{display:block;margin:.45rem 0 .7rem;font:700 1.15rem/1.15 var(--head);letter-spacing:-.015em;white-space:nowrap}
+.fan ol{margin:0;padding:0;list-style:none}.fan ol li{display:flex;gap:.6rem;align-items:center;padding:.3rem 0;border-top:1px solid #2a2a30;font-size:.875rem;line-height:1.3}
+.fan ol b{width:.8rem;font:700 1.25rem/1 var(--head);color:#8f8f9a}.fan ol li:first-child b{color:#ff7a5c}.fan ol i{display:block;font-style:normal;font-size:.75rem;letter-spacing:.06em;color:#ff7a5c}
+.fan ul:hover,.fan ul:focus-within{--step:var(--spread);--turn:var(--open)}.fan ul>li:hover,.fan ul>li:focus{z-index:2}
+.fan ul>li:hover>div,.fan ul>li:focus>div{transform:translateY(-.9rem) rotate(calc(var(--i)*var(--turn)*-1)) scale(1.04);border-color:#ff7a5c}
+@container (max-width:21rem){.fan ul{--step:9%;--turn:3deg;--spread:14%;--open:3.8deg}.fan ul>li>div{padding:.85rem .8rem}.fan strong{font-size:1rem}}
+@media(hover:none){.fan ul{--step:var(--spread);--turn:var(--open)}}
 .t-reg rect{fill:var(--mark)}.t-cls rect{fill:var(--second)}.t-patch rect{fill:var(--accent);opacity:.75}.t-patch{color:var(--glow);fill:var(--accent)}
 .tokens svg{overflow:visible}.tokens figcaption{min-height:2.9em}.tok{cursor:pointer;outline:none;transition:opacity .25s}.tok .hit{fill:transparent}
 .tok rect{transform-box:fill-box;transform-origin:center}.tok:focus-visible .hit{stroke:var(--accent);stroke-width:1.5}

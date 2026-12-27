@@ -1,4 +1,10 @@
-<figure class="shot">
-  <img src="{{ '/assets/img/logit.png' | relative_url }}" width="1280" height="1300" loading="lazy" alt="A LogIt list called Superhero Films with 5 entries averaging 4.4 stars and a top 3 podium: Spider-Man: Into the Spider-Verse, The Dark Knight and Black Panther">
-  <figcaption>A public list in LogIt, with sample data.</figcaption>
+<figure class="fan">
+  <ul>{% for l in site.data.logit_demo %}
+    <li tabindex="0" style="--i:{{ forloop.index0 | minus: 1.5 }}"><div>
+      <span class="chip">{{ l.category }}</span>
+      <strong>{{ l.title }}</strong>
+      <ol>{% for t in l.top %}<li><b>{{ forloop.index }}</b><span>{{ t[0] }}<i role="img" aria-label="{{ t[1] }} out of 5 stars">{% for s in (1..5) %}{% if s <= t[1] %}★{% else %}☆{% endif %}{% endfor %}</i></span></li>{% endfor %}</ol>
+    </div></li>{% endfor %}
+  </ul>
+  <figcaption>Rate anything, from ramen to national parks. Sample lists.</figcaption>
 </figure>
