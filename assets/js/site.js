@@ -18,6 +18,14 @@
     toc.hidden = !toc.children.length;
   }
 
+  // Wide tables scroll inside their own box on small screens.
+  document.querySelectorAll('.prose > table').forEach(function (t) {
+    var box = document.createElement('div');
+    box.className = 'scroll';
+    t.replaceWith(box);
+    box.appendChild(t);
+  });
+
   var chart = document.getElementById('microbatch');
   if (chart) {
     var data = [[23944, 18246], [35066, 35610], [35966, 40311]], max = 40311;
@@ -45,27 +53,15 @@
       reg: "Register tokens: four blank slots the model can use as scratch space.",
       patch: 'Patch tokens: 256 of them, one for each 14 × 14 pixel square of the image.'
     };
-    function pop(el, size, delay, ms) {
+    // Everything lights up in place. Nothing changes size, so the grid never shifts.
+    function light(el, from, to, delay, ms) {
       if (still.matches) return;
-      el.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + size + ')', opacity: 1, offset: 0.35 }, { transform: 'scale(1)' }],
-        { duration: ms, delay: delay, easing: 'ease-out' });
-    }
-    // Lights a square from within. Its size never changes, so the gaps between squares stay clear.
-    // Colors are resolved to plain rgb first: browsers can't blend from theme-dependent ones.
-    function rgb(s) { return s.match(/[\d.]+/g).slice(0, 3).map(Number); }
-    function glow(el, strength, delay, from, to) {
-      if (still.matches) return;
-      var lit = from.map(function (v, k) { return Math.round(v + (to[k] - v) * strength); });
-      var rest = { fill: 'rgb(' + from + ')', opacity: 0.75 };
-      el.animate([rest, { fill: 'rgb(' + lit + ')', opacity: 1, offset: 0.3 }, rest],
-        { duration: 600, delay: delay, easing: 'ease-out' });
+      el.animate([{ opacity: from }, { opacity: to, offset: 0.3 }, { opacity: from }], { duration: ms, delay: delay, easing: 'ease-out' });
     }
     function ripple(i, reach) {
-      var r = i >> 4, c = i & 15, group = patches[0].parentNode;
-      var to = rgb(getComputedStyle(group).color), from = rgb(getComputedStyle(group).fill);
       patches.forEach(function (p, j) {
-        var d = Math.hypot((j >> 4) - r, (j & 15) - c);
-        if (d <= reach) glow(p, 1 - d / (reach + 1), d * 45, from, to);
+        var d = Math.hypot((j >> 4) - (i >> 4), (j & 15) - (i & 15));
+        if (d <= reach) light(p, 0, 0.7 * (1 - d / (reach + 1)), d * 45, 600);
       });
     }
     function show(k) {
@@ -74,10 +70,10 @@
       if (!k) { fig.removeAttribute('data-on'); cap.textContent = rest; return; }
       fig.setAttribute('data-on', k);
       cap.textContent = text[k];
-      if (k === 'reg') regs.forEach(function (el, i) { pop(el, 1.3, i * 90, 480); });
+      if (k === 'reg') regs.forEach(function (el, i) { light(el, 1, 0.35, i * 90, 480); });
       if (k === 'cls') {
-        patches.forEach(function (p, i) { pop(p, 0.5, (15 - (i & 15) + (i >> 4)) * 22, 380); });
-        pop(cls[0], 1.45, 620, 520);
+        patches.forEach(function (p, i) { light(p, 0, 0.6, (15 - (i & 15) + (i >> 4)) * 22, 380); });
+        light(cls[0], 1, 0.35, 620, 520);
       }
     }
     fig.addEventListener('pointerover', function (e) {

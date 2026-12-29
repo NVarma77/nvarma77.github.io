@@ -9,7 +9,7 @@
   links:
     - { label: Write-up, url: /blog/2026/fp8-lora-gh200/ }
     - { label: Code, url: "https://github.com/NVarma77/LoRA-Through-Precisions" }
-- title: Register and high-norm tokens in vision transformers
+- title: Register and <span class="nb">high-norm</span> tokens in vision transformers
   visual: tokens
   status: Preprint
   when: Oct 2026

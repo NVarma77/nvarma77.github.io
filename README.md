@@ -5,7 +5,7 @@ Personal site and blog, built with Jekyll on GitHub Pages. Layouts and styles ar
 - Projects: `_data/projects.yml` and `_data/earlier.yml`
 - Experience: `_data/experience.yml`
 - Styles: `assets/css/site.css`
-- Fonts: Bricolage Grotesque and IBM Plex, self-hosted, SIL Open Font License
+- Fonts: Archivo and IBM Plex, self-hosted, SIL Open Font License
 
 ## Publish it (about 5 minutes)
 

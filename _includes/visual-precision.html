@@ -1,7 +1,9 @@
-<figure class="bars">
+<figure>
   <figcaption>Training speed at rank 16, tokens per second</figcaption>
-  {% include bar.html label="FP32" w="19.4" text="6.4K" %}
-  {% include bar.html label="BF16" w="97.9" text="32.0K" hl=true %}
-  {% include bar.html label="FP16" w="100" text="32.7K" %}
-  {% include bar.html label="FP8" w="55.7" text="18.2K" %}
+  <div class="cols">
+    <div><b>6.4K</b><span>FP32</span><i style="--h:19.6"></i></div>
+    <div><b>32.0K</b><span>BF16</span><i style="--h:97.9"></i></div>
+    <div><b>32.7K</b><span>FP16</span><i style="--h:100"></i></div>
+    <div class="hl"><b>18.2K</b><span>FP8</span><i style="--h:55.7"></i></div>
+  </div>
 </figure>
