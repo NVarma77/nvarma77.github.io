@@ -1,5 +1,5 @@
 /* System: 8px spacing scale (4px half step), Archivo for headings, Plex Sans for text, one 4px radius.
-   Three colour fields carry the projects: deep blue, sky and ink. */
+   Three colour fields carry the projects: deep blue, sky and ink. Coral belongs to LogIt only. */
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:600 800;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-sans-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -8,7 +8,7 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#0f1418);--panel:light-dark(#f1f3f4,#1a2127);--line:light-dark(#d5dadd,#323c44);
   --ink:light-dark(#0f1418,#f2f4f5);--soft:light-dark(#535e66,#a6b1b9);
-  --deep:#14507a;--mid:#62abd6;--accent:light-dark(#1f6f9f,#62abd6);--data:light-dark(#0f1418,#f2f4f5);--sky:#b9dcee;--night:#0f1418;--field:light-dark(#0f1418,#1a2127);--card:light-dark(#1f282f,#0f1418);
+  --deep:#14507a;--mid:#62abd6;--coral:#ff7a5c;--accent:light-dark(#1f6f9f,#62abd6);--data:light-dark(#0f1418,#f2f4f5);--sky:#b9dcee;--night:#0f1418;--field:light-dark(#0f1418,#1a2127);--card:light-dark(#1f282f,#0f1418);
   --second:light-dark(#2f86b8,#4a9bcb);--quiet:light-dark(#b4bdc3,#4b5862);
   --r:4px;--gut:1.5rem;--head:Archivo,"Arial Narrow",system-ui,sans-serif;--mono:PlexMono,ui-monospace,monospace}
 *{box-sizing:border-box}
@@ -92,9 +92,9 @@ figure{margin:0}figcaption{font-size:.9375rem;line-height:1.6;color:var(--soft)}
 .chip{font-size:.875rem;color:#b9c4cb}
 .fan strong{display:block;margin:.25rem 0 1rem;font:700 1.375rem/1.2 var(--head);white-space:nowrap}
 .fan ol{margin:0;padding:0;list-style:none}.fan ol li{display:flex;gap:.75rem;align-items:center;padding:.5rem 0;border-top:1px solid #46525c;font-size:.9375rem;line-height:1.3}
-.fan ol b{width:1rem;font:800 1.5rem/1 var(--head)}.fan ol i{display:block;font-style:normal;font-size:.8125rem;letter-spacing:.06em;color:var(--mid)}
+.fan ol b{width:1rem;font:800 1.5rem/1 var(--head)}.fan ol i{display:block;font-style:normal;font-size:.8125rem;letter-spacing:.06em;color:var(--coral)}.fan ol li:first-child b{color:var(--coral)}
 .fan ul:hover,.fan ul:focus-within{--step:var(--spread);--turn:var(--open)}.fan ul>li:hover,.fan ul>li:focus{z-index:2}
-.fan ul>li:hover>div,.fan ul>li:focus>div{transform:translateY(-.9rem) rotate(calc(var(--i)*var(--turn)*-1)) scale(1.04);border-color:var(--mid)}
+.fan ul>li:hover>div,.fan ul>li:focus>div{transform:translateY(-.9rem) rotate(calc(var(--i)*var(--turn)*-1)) scale(1.04);border-color:var(--coral)}
 @media(hover:none){.fan ul{--step:var(--spread);--turn:var(--open)}}
 @container (max-width:26rem){.fan ul{--spread:22%}.fan strong{font-size:1.125rem}.fan ul>li>div{padding:.75rem}}
 
